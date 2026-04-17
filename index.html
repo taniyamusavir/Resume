@@ -1,0 +1,252 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Resume Filter</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="container">
+    <h1>AI Resume Filter</h1>
+    <form id="resumeForm" action="upload.php" method="POST" enctype="multipart/form-data">
+      <label for="name">Candidate Name:</label>
+      <input type="text" id="name" name="name" />
+
+         <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="skills">Required Skills (comma separated):</label>
+      <input type="text" id="skills" name="skills" />
+
+       <label for="resume">Upload Resume (PDF):</label>
+      <input type="file" id="resume" name="resume" accept="application/pdf" />
+
+
+
+      <button type="submit">Upload & Analyze</button>
+    </form>
+
+    <div id="loader">Analyzing Resume...</div>
+  </div>
+</body>
+</html> -->
+
+
+
+
+<script>
+// document.addEventListener("DOMContentLoaded", function () {
+//   const form = document.querySelector("form");
+//   const submitBtn = form.querySelector("button[type='submit']");
+//   const loader = document.getElementById("loader");
+
+  // Dynamic enable/disable submit button
+  // function validateFields() {
+  //   const nameVal = document.getElementById("name").value.trim();
+  //   const emailVal = document.getElementById("email").value.trim();
+  //   const resumeVal = document.getElementById("resume").files.length > 0;
+  //   const skillsVal = document.getElementById("skills").value.trim();
+
+  //   submitBtn.disabled = !(nameVal && emailVal && resumeVal && skillsVal);
+  // }
+
+  // form.querySelectorAll("input").forEach(input => {
+  //   input.addEventListener("input", validateFields);
+  //   input.addEventListener("change", validateFields);
+  // });
+
+  // validateFields(); // initial check
+
+  // form.addEventListener("submit", function (e) {
+  //   const name = document.getElementById("name").value.trim();
+  //   const email = document.getElementById("email").value.trim();
+  //   const resumeInput = document.getElementById("resume");
+  //   const skills = document.getElementById("skills").value.trim();
+  //   document.getElementById('loader').style.display = 'block';
+
+
+  //   const file = resumeInput.files.length > 0 ? resumeInput.files[0] : null;
+
+    // Required fields check
+    // if (!name || !email || !file || !skills) {
+    //   alert("Please fill in all fields.");
+    //   e.preventDefault();
+    //   return;
+    // }
+
+    // File type check
+    // if (file.type !== "application/pdf") {
+    //   alert("Only PDF files are allowed!");
+    //   e.preventDefault();
+    //   return;
+    // }
+
+    // File size check (max 2MB)
+    // const maxSize = 2 * 1024 * 1024; // 2MB
+    // if (file.size > maxSize) {
+    //   alert("File size must be less than 2MB!");
+    //   e.preventDefault();
+    //   return;
+    // }
+
+    // Email format check
+    // const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // if (!emailPattern.test(email)) {
+    //   alert("Please enter a valid email address.");
+    //   e.preventDefault();
+    //   return;
+    // }
+
+    // Skill matching with file name (simple example)
+//     const skillsArray = skills.toLowerCase().split(',').map(s => s.trim());
+//     const filename = file.name.toLowerCase();
+
+//     let matched = false;
+//     for (let skill of skillsArray) {
+//       if (filename.includes(skill)) {
+//         matched = true;
+//         break;
+//       }
+//     }
+
+//    if (!matched) {
+//   alert("Uploaded resume filename does not contain any required skill keywords!");
+//   e.preventDefault();
+//   return;
+// } else {
+//   alert("Skill matched in resume filename."); // Optional
+// }
+
+    // Show loader and disable submit button
+//     loader.style.display = "block";
+//     submitBtn.disabled = true;
+//   });
+// });
+// </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Resume Filter</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="container">
+
+    <form id="resumeForm" action="upload.php" method="POST" enctype="multipart/form-data">
+      <!-- <label for="name">Candidate Name:</label>
+      <input type="text" id="name" name="name" required /> -->
+
+      <!-- <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required /> -->
+
+      <label for="skills">Required Skills (comma separated):</label>
+      <input type="text" id="skills" name="skills" placeholder="e.g. Javascript, Python, SQL, html, css" required />
+
+      <label for="resume">Upload Resume (PDF):</label>
+      <input type="file" id="resume" name="resume" accept="application/pdf" required />
+
+      <button type="submit">Upload & Analyze</button>
+    </form>
+
+    <div id="loader">Analyzing Resume...</div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("resumeForm");
+      const submitBtn = form.querySelector("button[type='submit']");
+      const loader = document.getElementById("loader");
+
+      // Function to enable/disable button based on inputs
+      function validateFields() {
+        // const nameVal = document.getElementById("name").value.trim();
+        // const emailVal = document.getElementById("email").value.trim();
+        const skillsVal = document.getElementById("skills").value.trim();
+        const resumeVal = document.getElementById("resume").files.length > 0;
+
+        submitBtn.disabled = !(nameVal && emailVal && skillsVal && resumeVal);
+      }
+
+      // Attach listeners to all inputs
+      form.querySelectorAll("input").forEach(input => {
+        input.addEventListener("input", validateFields);
+        input.addEventListener("change", validateFields);
+      });
+
+      validateFields(); // Initial validation
+
+      form.addEventListener("submit", function (e) {
+        // const name = document.getElementById("name").value.trim();
+        // const email = document.getElementById("email").value.trim();
+        const resumeInput = document.getElementById("resume");
+        const skills = document.getElementById("skills").value.trim();
+        const file = resumeInput.files[0];
+
+        // HTML5 validation already handles required fields
+        // But we'll double-check here
+
+        if (!file || !skills) {
+          alert("Please fill in all fields.");
+          loader.style.display = "none";
+          e.preventDefault();
+          return;
+        }
+
+        // File type check
+        if (file.type !== "application/pdf") {
+          alert("Only PDF files are allowed!");
+          loader.style.display = "none";
+          e.preventDefault();
+          return;
+        }
+
+        // File size check (max 2MB)
+        const maxSize = 2 * 1024 * 1024;
+        if (file.size > maxSize) {
+          alert("File size must be less than 2MB!");
+          loader.style.display = "none";
+          e.preventDefault();
+          return;
+        }
+
+        // Email format check
+        // const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        // if (!emailPattern.test(email)) {
+        //   alert("Please enter a valid email address.");
+        //   loader.style.display = "none";
+        //   e.preventDefault();
+        //   return;
+        // }
+
+        // Optional: Skill matching with file name
+        const skillsArray = skills.toLowerCase().split(',').map(s => s.trim());
+        const filename = file.name.toLowerCase();
+
+        // Everything is valid
+        loader.style.display = "block";
+        submitBtn.disabled = true;
+      });
+    });
+  </script>
+</body>
+</html>

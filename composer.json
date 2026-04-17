@@ -1,0 +1,14 @@
+{
+    "name": "adi/nexusai",
+    "description": "AI Resume Filter for matching skills from PDF",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "AI Resume Filter for matching skills from PDF"
+        }
+    ],
+    "require": {
+        "smalot/pdfparser": "^2.12"
+    }
+}
